@@ -1,13 +1,17 @@
 import express  from 'express';
 import dotenv from 'dotenv';
 import { fileURLToPath } from 'url';
-import { dirname } from 'path';
+import { dirname, join } from 'path';
+import { readFileSync } from 'fs';
 
 const app = express();
 
 dotenv.config();
 
 const port = process.env.PORT ||  3000;
+
+// npm run mock: 백엔드 없이 목 API로 실행
+const isMock = process.argv.includes('--mock');
 
 // 현재 파일의 URL에서 디렉토리 경로를 추출
 const __filename = fileURLToPath(import.meta.url);
@@ -16,16 +20,22 @@ const __dirname = dirname(__filename);
 app.use(express.static(__dirname));
 
 app.get('/config.js', (req, res) => {
-    const apiBaseUrl =
-            process.env.NODE_ENV === 'production'
-                ? process.env.API_BASE_URL_PROD
-                : process.env.API_BASE_URL_LOCAL;
+    const apiBaseUrl = isMock
+        ? '/mock-api'
+        : process.env.NODE_ENV === 'production'
+            ? process.env.API_BASE_URL_PROD
+            : process.env.API_BASE_URL_LOCAL;
+
+    const mockScript = isMock
+        ? readFileSync(join(__dirname, 'mock/mock-api.js'), 'utf8')
+        : '';
 
     res.set('Cache-Control', 'no-store');
     res.type('application/javascript').send(
         `window.__APP_CONFIG__ = {
                     API_BASE_URL: ${JSON.stringify(apiBaseUrl)}
-        };`,
+        };
+${mockScript}`,
     );
 });
 
@@ -34,5 +44,5 @@ app.get('/', (req, res) => {
 });
 
 app.listen(port, () => {
-    console.log(`Server is running on port ${port}`);
+    console.log(`Server is running on port ${port}${isMock ? ' (mock)' : ''}`);
 });
