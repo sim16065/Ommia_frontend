@@ -1,0 +1,86 @@
+name: Screenshot
+
+on:
+  pull_request:
+    branches: [ "develop" ]
+
+concurrency:
+  group: screenshot-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  screenshot:
+    # 포크 PR은 쓰기 권한이 없어 건너뜀
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    timeout-minutes: 10
+    env:
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install
+        run: |
+          npm ci
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Capture
+        run: |
+          npm run mock &
+          for i in $(seq 1 20); do curl -sf http://localhost:3000/config.js > /dev/null && break; sleep 1; done
+          npm run screenshot -- /tmp/shots
+
+      # 이미지는 screenshots 브랜치에 pr-번호/커밋 경로로 올리고 PR 댓글에서 참조
+      - name: Upload to screenshots branch
+        run: |
+          DIR="pr-${PR}/${SHA:0:7}"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin screenshots > /dev/null; then
+            git fetch --depth 1 origin screenshots
+            git worktree add /tmp/sb origin/screenshots
+            git -C /tmp/sb checkout -B screenshots
+          else
+            git worktree add --detach /tmp/sb
+            git -C /tmp/sb checkout --orphan screenshots
+            git -C /tmp/sb rm -rfq .
+          fi
+          mkdir -p "/tmp/sb/$DIR"
+          cp /tmp/shots/*.png "/tmp/sb/$DIR/"
+          git -C /tmp/sb add "$DIR"
+          git -C /tmp/sb commit -qm "chore: PR #${PR} 스크린샷 (${SHA:0:7})"
+          git -C /tmp/sb push -q origin screenshots
+
+      - name: Comment on PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BASE="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/screenshots/pr-${PR}/${SHA:0:7}"
+          {
+            echo "<!-- screenshot-bot -->"
+            echo "### 스크린샷 (\`${SHA:0:7}\`, 1280px, 목 데이터)"
+            for f in /tmp/shots/*.png; do
+              name=$(basename "$f" .png)
+              echo ""
+              echo "<details open><summary>${name}</summary>"
+              echo ""
+              echo "<img src=\"${BASE}/${name}.png\" width=\"640\">"
+              echo "</details>"
+            done
+          } > /tmp/comment.md
+          ID=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" --jq '.[] | select(.body | startswith("<!-- screenshot-bot -->")) | .id' | head -1)
+          if [ -n "$ID" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${ID}" -F body=@/tmp/comment.md > /dev/null
+          else
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PR}/comments" -F body=@/tmp/comment.md > /dev/null
+          fi
