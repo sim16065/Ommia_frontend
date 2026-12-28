@@ -9,7 +9,8 @@
     "start": "node app.js",
     "dev": "nodemon app.js",
     "mock": "node app.js --mock",
-    "screenshot": "node scripts/screenshot.mjs"
+    "screenshot": "node scripts/screenshot.mjs",
+    "build:preview": "node scripts/build-preview.mjs"
   },
   "dependencies": {
     "cookie-parser": "^1.4.6",
