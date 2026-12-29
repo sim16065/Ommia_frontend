@@ -1,6 +1,6 @@
 name: Claude
 
-# approved 라벨 → develop에서 브랜치를 따서 구현, 이슈 댓글에 PR 작성 링크
+# approved 라벨 또는 이슈의 메인테이너 @claude 댓글 → develop에서 브랜치를 따서 구현, 이슈 댓글에 PR 작성 링크
 # PR에 메인테이너가 @claude 댓글 → 같은 PR에 수정 커밋
 # issues·issue_comment 이벤트는 기본 브랜치(main)의 이 파일로 실행된다.
 on:
@@ -18,9 +18,13 @@ concurrency:
 jobs:
   implement:
     if: >-
-      github.event_name == 'issues' &&
-      github.event.label.name == 'approved' &&
-      github.event.sender.login == github.repository_owner
+      (github.event_name == 'issues' &&
+       github.event.label.name == 'approved' &&
+       github.event.sender.login == github.repository_owner) ||
+      (github.event_name == 'issue_comment' &&
+       !github.event.issue.pull_request &&
+       contains(github.event.comment.body, '@claude') &&
+       github.event.comment.user.login == github.repository_owner)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -55,7 +59,6 @@ jobs:
 
   revise:
     if: >-
-      github.event_name != 'issues' &&
       (github.event.issue.pull_request || github.event_name == 'pull_request_review_comment') &&
       contains(github.event.comment.body, '@claude') &&
       github.event.comment.user.login == github.repository_owner
