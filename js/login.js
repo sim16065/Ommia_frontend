@@ -42,7 +42,7 @@ const loginClick = async () => {
     }
     updateHelperText(helperTextElement);
 
-    location.href = '/html/index.html';
+    location.href = '/html/posts.html';
 };
 
 const observeSignupData = () => {
