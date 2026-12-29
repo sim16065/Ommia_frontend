@@ -33,36 +33,34 @@ const headerDropdownMenu = () => {
     return wrap;
 };
 
-// title : 헤더 타이틀
-// leftBtn: 헤더 좌측 기능. 0 : None , 1: back , 2 : index
-// rightBtn : 헤더 우측 기능. image 주소값 들어옴
-const Header = (
-    title,
-    leftBtn = 0,
-    profileImage = null,
-) => {
-    let leftBtnElement;
-    let rightBtnElement;
-    let headerElement;
-    let h1Element;
+// 로고(좌) / 글쓰기 버튼·프로필(우). 기존 호출 시그니처는 유지하며
+// title, leftBtn은 더 이상 화면에 쓰이지 않는다.
+// profileImage : 로그인 상태일 때 프로필 이미지 주소
+const Header = (title, leftBtn = 0, profileImage = null) => {
+    const headerElement = document.createElement('header');
 
-    if (leftBtn == 1 || leftBtn == 2) {
-        leftBtnElement = document.createElement('img');
-        leftBtnElement.classList.add('back');
-        leftBtnElement.src = '/public/navigate_before.svg';
-        if (leftBtn == 1) {
-            leftBtnElement.addEventListener('click', () => history.back());
-        } else {
-            leftBtnElement.addEventListener(
-                'click',
-                () => (location.href = '/'),
-            );
-        }
-    }
+    const logoLink = document.createElement('a');
+    logoLink.classList.add('logo');
+    logoLink.href = '/';
+    logoLink.setAttribute('aria-label', 'Ommia 홈');
+    const logoImg = document.createElement('img');
+    logoImg.src = '/public/image/logo/ommia.svg';
+    logoImg.alt = 'ommia,';
+    logoLink.appendChild(logoImg);
+    headerElement.appendChild(logoLink);
+
+    const actions = document.createElement('div');
+    actions.classList.add('actions');
 
     if (profileImage) {
-        rightBtnElement = document.createElement('div');
-        rightBtnElement.classList.add('profile');
+        const writeLink = document.createElement('a');
+        writeLink.classList.add('write');
+        writeLink.href = '/html/board-write.html';
+        writeLink.textContent = '글쓰기';
+        actions.appendChild(writeLink);
+
+        const profileWrap = document.createElement('div');
+        profileWrap.classList.add('profile');
 
         const profileElement = document.createElement('img');
         profileElement.classList.add('profile');
@@ -72,23 +70,17 @@ const Header = (
         const Drop = headerDropdownMenu();
         Drop.classList.add('none');
 
-        profileElement.addEventListener('click', () => {
+        profileElement.addEventListener('click', e => {
             Drop.classList.toggle('none');
-            event.stopPropagation();
+            e.stopPropagation();
         });
 
-        rightBtnElement.appendChild(profileElement);
-        rightBtnElement.appendChild(Drop);
+        profileWrap.appendChild(profileElement);
+        profileWrap.appendChild(Drop);
+        actions.appendChild(profileWrap);
     }
 
-    h1Element = document.createElement('h1');
-    h1Element.textContent = title;
-
-    headerElement = document.createElement('header');
-
-    if (leftBtnElement) headerElement.appendChild(leftBtnElement);
-    headerElement.appendChild(h1Element);
-    if (rightBtnElement) headerElement.appendChild(rightBtnElement);
+    headerElement.appendChild(actions);
 
     return headerElement;
 };
