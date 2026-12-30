@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>B. 게시글 목록</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+textarea{font:inherit}
+
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F3F0; color: #111111; font-family: 'Noto Sans KR', sans-serif">
+<header style="position: sticky; top: 0; z-index: 4; background: #FFFFFF; border-bottom: 1px solid #E6E6E3">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between">
+<a href="BList.dc.html" aria-label="ommia 홈"><svg role="img" aria-label="ommia" width="96" height="21.7" viewBox="0 0 1437.4 325.4" style="display: block"><path fill="#111111" d="M526.5 292Q505.8 292 496.7 282.6Q487.5 273.3 487.5 258.8Q487.5 254.1 488.6 248.7Q489.7 243.3 490.9 239L515 156.7Q522.6 130.3 523.4 118.3Q523.9 110.2 520.3 107.6Q518.6 106.2 515.8 106.2Q507.7 106.2 497.4 116.4Q487.1 126.7 476.2 144.2Q465.4 161.8 455.9 184.2Q447.4 204.4 441.4 226.2L425.6 287.7H370.3L403.9 156.7Q410.3 129.9 411.8 117.7Q412.8 109.8 409.4 107Q407.7 105.6 404.8 105.6Q396.7 105.6 386 115.9Q375.4 126.2 364.2 143.9Q353.1 161.6 343.3 184.1Q335.4 202.3 329.7 221.7L313.1 287.7H257.5L305 100.3H277.3V92H362.4L341.7 174.1Q350.6 153.3 361.8 135.4Q375 114.1 391.1 101Q407.3 87.9 425.6 87.9Q443.1 87.9 452.1 96.8Q461.1 105.6 463.1 120.1Q465 134.5 460.5 151.8L456.3 168.3Q463.9 150.6 473.4 135.1Q486.2 113.9 502.2 100.9Q518.2 87.9 537.3 87.9Q556.5 87.9 565.5 96.8Q574.5 105.6 575.6 120.1Q576.7 134.5 571.6 151.8L539.4 262.8Q538.8 265.2 538.3 267.8Q537.7 270.5 537.7 272.6Q537.7 275.2 539.2 276.8Q540.7 278.4 543.7 278.4Q550.1 278.4 557.7 273.2Q565.4 267.9 574.2 255Q583.1 242 592.6 218.6L595.9 219.7V87.7H648.2V145.4Q650.6 138.4 654.3 131.6Q661.5 118.3 673.8 107.2Q686.1 96.2 703 89.7Q719.9 83.3 741.2 83.3Q759.7 83.3 775.4 88.1Q791.1 93 802.8 103Q814.4 113.1 820.9 128.6Q823.1 133.9 824.5 139.9Q826.4 135.5 828.9 131.2Q836.6 117.9 849 107Q861.5 96.2 878.2 89.7Q894.9 83.3 915.4 83.3Q933.9 83.3 949.6 88.1Q965.3 93 977 103Q988.7 113.1 995.3 128.6Q1002 144.1 1002 165.4V287.7H949.6V174.6Q949.6 149.3 937.2 137.4Q924.7 125.6 896.9 125.6Q876 125.6 859.1 133.6Q842.2 141.6 831.7 153.9Q829.2 156.9 827.2 159.9Q827.3 162.6 827.3 165.4V287.7H775V174.6Q775 149.3 762.7 137.4Q750.4 125.6 722.7 125.6Q701.8 125.6 684.9 133.6Q667.9 141.6 657.5 153.9Q651.3 161.2 648.2 168.7V287.7H595.9V232.6Q587.8 250.7 579.7 262.6Q569 278.2 556.1 285.1Q543.3 292 526.5 292ZM1211.4 292.2Q1181.6 292.2 1157.2 279.1Q1132.9 266 1118.6 242.5Q1104.3 218.9 1104.3 187.9Q1104.3 156.1 1118.8 132.8Q1133.3 109.5 1158 96.4Q1182.8 83.3 1214.2 83.3Q1248.8 83.3 1269.9 97.2Q1291 111.1 1300.7 134.8Q1303.2 141.1 1305.1 147.7V87.7H1357.4V287.7H1308.7L1307.7 279.9Q1306.7 272 1305.9 260Q1305.1 247.9 1305.1 236.2V222.6Q1304.9 223.3 1304.7 223.9Q1299.1 242.3 1287.4 257.7Q1275.7 273.2 1256.8 282.7Q1237.9 292.2 1211.4 292.2ZM127.6 292.6Q89.7 292.6 61 280.5Q32.2 268.4 16.1 245.3Q0 222.1 0 188.3Q0 154.5 16.1 131Q32.2 107.4 61 95.4Q89.7 83.3 127.6 83.3Q165.4 83.3 193.8 95.4Q222.1 107.4 238.2 131Q254.3 154.5 254.3 188.3Q254.3 222.1 238.2 245.3Q222.1 268.4 193.8 280.5Q165.4 292.6 127.6 292.6ZM127.6 252.3Q148.5 252.3 165.2 244.9Q181.9 237.4 191.5 223.1Q201.2 208.9 201.2 188.3Q201.2 167.8 191.5 153.1Q181.9 138.4 165.4 130.8Q148.9 123.1 127.6 123.1Q106.6 123.1 89.7 130.8Q72.8 138.4 63 152.9Q53.1 167.4 53.1 188.3Q53.1 208.9 62.8 223.1Q72.4 237.4 89.3 244.9Q106.2 252.3 127.6 252.3ZM1228.3 251.9Q1252 251.9 1269.3 243.9Q1286.6 235.8 1295.9 221.3Q1305.1 206.8 1305.1 187.9Q1305.1 167.4 1295.7 153.1Q1286.2 138.8 1269.1 131.4Q1252 123.9 1228.3 123.9Q1194.9 123.9 1176.4 141.4Q1157.8 159 1157.8 187.9Q1157.8 207.2 1166.7 221.5Q1175.5 235.8 1191.4 243.9Q1207.3 251.9 1228.3 251.9ZM1030.8 87.7H1083.1V287.7H1030.8ZM1087.5 0V45.9H1026.8V0Z"></path><path fill="#2A2AFF" d="M1376.6 241.9H1437.4V287.7L1408.2 325.4H1383.9L1402.2 287.7H1376.6Z"></path></svg></a>
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="BList.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 20px; background: #111111; color: #FFFFFF; font-size: 13px; font-weight: 500">글쓰기</a>
+<a href="BList.dc.html" aria-label="내 정보" style="width: 36px; height: 36px; border-radius: 50%; background: #E4E2DD"></a>
+</div>
+</div>
+</header>
+<main style="max-width: 1184px; margin: 0 auto; padding: 24px 32px 96px; box-sizing: border-box">
+<a href="BList.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: #666666">← 방으로</a>
+<div style="display: flex; align-items: baseline; justify-content: space-between; margin: 16px 0 20px">
+<h1 style="margin: 0; font-size: 22px; font-weight: 700">게시글</h1>
+<span style="font-size: 13px; color: #666666">게시글 25개</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{ posts }}" as="p" hint-placeholder-count="10">
+<a href="BDetail.dc.html" style="display: flex; gap: 20px; padding: 16px; background: #FFFFFF; border-radius: 12px">
+<sc-if value="{{ p.hasImage }}" hint-placeholder-val="{{ true }}">
+<span aria-hidden="true" style="flex: none; width: 112px; height: 140px; border-radius: 8px; background: #E4E2DD"></span>
+</sc-if>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 4px 0">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #666666"><span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 50%; background: #E4E2DD"></span><span style="color: #111111; font-weight: 500">{{ p.nickname }}</span><span>{{ p.rel }}</span></span>
+<span style="font-size: 16px; font-weight: 700; line-height: 1.45; color: #111111">{{ p.title }}</span>
+<span style="font-size: 13px; line-height: 1.6; color: #666666">{{ p.excerpt }}</span>
+<span style="margin-top: auto; display: flex; gap: 14px; font-size: 12px; color: #666666">
+<span style="display: inline-flex; align-items: center; gap: 4px"><sc-if value="{{ p.isLiked }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="display: block"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#2A2AFF" stroke="#2A2AFF" stroke-width="1.6" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{ p.notLiked }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="display: block"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="#666666" stroke-width="1.6" stroke-linejoin="round"></path></svg></sc-if>{{ p.like }}</span>
+<span style="display: inline-flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="display: block"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="#666666" stroke-width="1.6" stroke-linejoin="round"></path></svg>{{ p.comment }}</span>
+<span style="display: inline-flex; align-items: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="display: block"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="#666666" stroke-width="1.6"></path><circle cx="12" cy="12" r="2.8" fill="none" stroke="#666666" stroke-width="1.6"></circle></svg>{{ p.view }}</span>
+</span>
+</span>
+</a>
+</sc-for>
+</div>
+<nav aria-label="페이지" style="display: flex; justify-content: center; gap: 6px; margin-top: 40px; font-size: 14px">
+<button type="button" aria-current="page" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: #111111; color: #FFFFFF">1</button>
+<button type="button" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: #FFFFFF; color: #111111">2</button>
+<button type="button" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: #FFFFFF; color: #111111">3</button>
+<button type="button" aria-label="다음 페이지" disabled="" style="width: 40px; height: 40px; border: 0; border-radius: 20px; background: none; color: #B5B5B0">›</button>
+</nav>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+renderVals() {
+return { posts: [{"id": 25, "nickname": "user25", "title": "겨울 레이어드, 코트 안에 뭐 입으세요?", "like": 15, "view": 775, "comment": 3, "isLiked": false, "rel": "방금 전", "date": "12.29", "hasImage": true, "excerpt": "오늘 입은 코디 공유합니다. 색 조합이나 핏에 대해 의견 주세요.", "noImage": false, "notLiked": true}, {"id": 24, "nickname": "ommia", "title": "오버핏 셔츠 하나로 3가지 코디", "like": 8, "view": 744, "comment": 0, "isLiked": true, "rel": "1시간 전", "date": "12.29", "hasImage": false, "excerpt": "오늘 입은 코디 공유합니다. 색 조합이나 핏에 대해 의견 주세요.", "noImage": true, "notLiked": false}, {"id": 23, "nickname": "user23", "title": "요즘 꽂힌 브라운 톤 조합", "like": 1, "view": 713, "comment": 9, "isLiked": false, "rel": "3시간 전", "date": "12.29", "hasImage": true, "excerpt": "오늘 입은 코디 공유합니다. 색 조합이나 핏에 대해 의견 주세요.", "noImage": false, "notLiked": true}, {"id": 22, "nickname": "user22", "title": "첫 출근룩 고민입니다", "like": 34, "view": 682, "comment": 6, "isLiked": false, "rel": "4시간 전", "date": "12.29", "hasImage": true, "excerpt": "오늘 입은 코디 공유합니다. 색 조합이나 핏에 대해 의견 주세요.", "noImage": false, "notLiked": true}, {"id": 21, "nickname": "ommia", "title": "스니커즈 vs 로퍼, 데일리로 뭐가 나을까", "like": 27, "view": 651, "comment": 3, "isLiked": false, "rel": "6시간 전", "date": "12.29", "hasImage": false, "excerpt": "오늘 입은 코디 공유합니다. 색 조합이나 핏에 대해 의견 주세요.", "noImage": true, "notLiked": true}, {"id": 20, "nickname": "user20", "title": "빈티지 데님 핏 비교 후기", "like": 20, "view": 620, "comment": 0, "isLiked": true, "rel": "7시간 전", "date": "12.29", "hasImage": true, "excerpt": "오늘 입은 코디 공유합니다. 색 조합이나 핏에 대해 의견 주세요.", "noImage": false, "notLiked": false}, {"id": 19, "nickname": "user19", "title": "미니멀 옷장 30벌로 버티기", "like": 13, "view": 589, "comment": 9, "isLiked": false, "rel": "9시간 전", "date": "12.29", "hasImage": true, "excerpt": "오늘 입은 코디 공유합니다. 색 조합이나 핏에 대해 의견 주세요.", "noImage": false, "notLiked": true}, {"id": 18, "nickname": "ommia", "title": "니트 보풀 관리 팁 공유해요", "like": 6, "view": 558, "comment": 6, "isLiked": false, "rel": "11시간 전", "date": "12.29", "hasImage": true, "excerpt": "오늘 입은 코디 공유합니다. 색 조합이나 핏에 대해 의견 주세요.", "noImage": false, "notLiked": true}, {"id": 17, "nickname": "user17", "title": "모노톤 코디에 포인트 주는 법", "like": 39, "view": 527, "comment": 3, "isLiked": false, "rel": "12시간 전", "date": "12.29", "hasImage": false, "excerpt": "오늘 입은 코디 공유합니다. 색 조합이나 핏에 대해 의견 주세요.", "noImage": true, "notLiked": true}, {"id": 16, "nickname": "user16", "title": "가성비 아우터 추천 부탁드려요", "like": 32, "view": 496, "comment": 0, "isLiked": true, "rel": "14시간 전", "date": "12.29", "hasImage": true, "excerpt": "오늘 입은 코디 공유합니다. 색 조합이나 핏에 대해 의견 주세요.", "noImage": false, "notLiked": false}] };
+}
+}
+</script>
+</body>
+</html>
