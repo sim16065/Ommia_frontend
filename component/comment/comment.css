@@ -21,6 +21,7 @@
 .commentInfoWrap p {
     word-break: break-all;
     font-weight: 400;
+    white-space: pre-line;
 }
 
 .commentInfoHeader {

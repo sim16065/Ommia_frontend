@@ -1,11 +1,11 @@
 import CommentItem from '../component/comment/comment.js';
 import Dialog from '../component/dialog/dialog.js';
 import Header from '../component/header/header.js';
+import { formatRelativeTime } from '../component/board/boardItem.js';
 import {
     authCheck,
     getServerUrl,
     prependChild,
-    padTo2Digits,
     resolveImageUrl,
 } from '../utils/function.js';
 import {
@@ -61,9 +61,7 @@ const setBoardDetail = data => {
 
     titleElement.textContent = data.title;
     const postId = data.id;
-    const date = new Date(data.createdAt);
-    const formattedDate = `${date.getFullYear()}-${padTo2Digits(date.getMonth() + 1)}-${padTo2Digits(date.getDate())} ${padTo2Digits(date.getHours())}:${padTo2Digits(date.getMinutes())}:${padTo2Digits(date.getSeconds())}`;
-    createdAtElement.textContent = formattedDate;
+    createdAtElement.textContent = formatRelativeTime(data.createdAt);
 
     imgElement.src = resolveImageUrl(
         data.profileImageUrl,
@@ -74,11 +72,11 @@ const setBoardDetail = data => {
 
     // 바디 정보
     const contentImgElement = document.querySelector('.contentImg');
-    const fileUrl = data.fileUrl || resolveImageUrl(data.filePath);
+    const fileUrl = resolveImageUrl(data.imageUrl);
     if (fileUrl) {
-        console.log(fileUrl);
         const img = document.createElement('img');
         img.src = fileUrl;
+        img.alt = '';
         contentImgElement.appendChild(img);
     }
     const contentElement = document.querySelector('.content');
@@ -280,13 +278,7 @@ const inputComment = async () => {
             MAX_COMMENT_LENGTH,
         );
     }
-    if (textareaElement.value === '') {
-        commentBtnElement.disabled = true;
-        commentBtnElement.style.backgroundColor = '#ACA0EB';
-    } else {
-        commentBtnElement.disabled = false;
-        commentBtnElement.style.backgroundColor = '#7F6AEE';
-    }
+    commentBtnElement.disabled = textareaElement.value === '';
 };
 
 const init = async () => {
