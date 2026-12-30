@@ -1,87 +1,80 @@
 .boardItem {
     display: flex;
     flex-direction: column;
-    width: 100%;
-
-    padding: 16px 0;
-    border: 1px solid rgba(241, 241, 243, 1);
-    border-radius: 8px;
-
-    cursor: pointer;
-    box-shadow: 3px 4px 4px 0px #cccccc40;
+    min-width: 0;
+    background-color: #fff;
+    border: 1px solid var(--color-line);
+    color: var(--color-text);
 }
 
-.boardItem .date {
-    align-self: flex-end;
-
-    font-size: 12px;
-    line-height: 17px;
-    margin-left: 60px;
-    color: rgba(171, 174, 186, 1);
-    letter-spacing: -0.02em;
-    padding: 0 20px;
-}
-
-.boardItem .title {
-    font-size: 24px;
-    font-weight: bold;
-    line-height: 32px;
-
-    color: #000000;
-    letter-spacing: -0.02em;
-
-    margin-bottom: 24px;
-    padding: 0 20px;
-}
-
-.boardItem .info {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-start;
-    column-gap: 16px;
-    padding-bottom: 16px;
-    padding-left: 20px;
-    border-bottom: 1px solid gray;
-}
-
-.boardItem .info h3,
-.boardItem .info b {
-    font-size: 15px;
-    font-weight: 200;
-    line-height: 17px;
-    letter-spacing: -0.02em;
-
-    color: black;
-}
-
-.boardItem .writerInfo {
-    margin-top: 16px;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    column-gap: 16px;
-    padding: 0 20px;
-}
-
-.boardItem .img {
-    width: 32px;
-    height: 32px;
-
-    border-radius: 50%;
+.boardItem .thumb {
+    aspect-ratio: 4 / 3;
     overflow: hidden;
+    background-color: var(--color-bg);
 }
 
-.boardItem .img img {
+.boardItem .thumb img {
+    display: block;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+}
 
+.boardItem .itemBody {
+    display: flex;
+    flex-direction: column;
+    row-gap: 12px;
+    padding: 20px;
+}
+
+.boardItem .meta {
+    display: flex;
+    align-items: center;
+    column-gap: 8px;
+    font-size: 13px;
+    color: var(--color-sub);
+}
+
+.boardItem .avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
     object-fit: cover;
 }
 
 .boardItem .writer {
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.boardItem .title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.boardItem .summary {
     font-size: 14px;
     line-height: 22px;
-    letter-spacing: -0.02em;
+    color: var(--color-sub);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: pre-line;
+}
 
-    color: rgba(92, 97, 112, 1);
+.boardItem .info {
+    display: flex;
+    column-gap: 16px;
+    font-size: 13px;
+    color: var(--color-sub);
+}
+
+.boardItem .info b {
+    font-weight: 700;
+    color: var(--color-text);
 }

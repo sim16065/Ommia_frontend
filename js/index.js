@@ -1,32 +1,17 @@
 import BoardItem from '../component/board/boardItem.js';
-import Dialog from '../component/dialog/dialog.js';
 import Header from '../component/header/header.js';
 import { authCheck, getServerUrl, prependChild, resolveImageUrl } from '../utils/function.js';
-import { getPosts, searchPosts } from '../api/indexRequest.js';
+import { getPosts } from '../api/indexRequest.js';
 
 const DEFAULT_PROFILE_IMAGE = '../public/image/profile/default.jpg';
 const PAGE_BLOCK_SIZE = 5;
 let currentPage = 1;
 let totalPages = 1;
-const DEFAULT_SORT = 'recent';
-let currentKeyword = '';
-let currentSort = DEFAULT_SORT;
 let isProcessing = false;
-
-const updateSortVisibility = () => {
-    const sortRow = document.querySelector('#searchSortRow');
-    if (!sortRow) return;
-    const isSearching = currentKeyword.trim().length > 0;
-    sortRow.classList.toggle('isHidden', !isSearching);
-    sortRow.setAttribute('aria-hidden', String(!isSearching));
-};
 
 // getBoardItem 함수
 const getBoardItem = async (page = 1) => {
-    const result =
-        currentKeyword.trim() === ''
-            ? await getPosts(page)
-            : await searchPosts(currentKeyword, page, currentSort);
+    const result = await getPosts(page);
     if (!result.ok) {
         throw new Error('Failed to load post list.');
     }
@@ -36,20 +21,9 @@ const getBoardItem = async (page = 1) => {
 const setBoardItem = boardData => {
     const boardList = document.querySelector('.boardList');
     if (!boardList) return;
-    boardList.innerHTML = (boardData ?? [])
-        .map(data =>
-            BoardItem(
-                data.id,
-                data.createdAt,
-                data.title,
-                data.stats.viewCount ?? 0,
-                data.profileImageUrl,
-                data.nickname,
-                data.stats.commentCount ?? 0,
-                data.stats.likeCount,
-            ),
-        )
-        .join('');
+    boardList.replaceChildren(
+        ...(boardData ?? []).map(data => BoardItem(data)).filter(Boolean),
+    );
 };
 
 const createPageButton = (label, page, { active = false, disabled = false, ariaLabel } = {}) => {
@@ -155,43 +129,6 @@ const addPaginationEvent = () => {
     });
 };
 
-const addSearchEvent = () => {
-    const searchInput = document.querySelector('#searchInput');
-    const searchButton = document.querySelector('.searchButton');
-    if (!searchInput || !searchButton) return;
-
-    const runSearch = async () => {
-        const trimmedKeyword = searchInput.value.trim();
-        if (trimmedKeyword.length > 0 && trimmedKeyword.length < 2) {
-            Dialog('검색 실패', '검색어는 2글자 이상 입력해주세요.');
-            return;
-        }
-        currentKeyword = trimmedKeyword;
-        updateSortVisibility();
-        await loadBoardItems(1, { pushHistory: true });
-    };
-
-    searchButton.addEventListener('click', runSearch);
-    searchInput.addEventListener('keydown', event => {
-        if (event.key === 'Enter') {
-            event.preventDefault();
-            runSearch();
-        }
-    });
-};
-
-const addSortEvent = () => {
-    const sortSelect = document.querySelector('#searchSortSelect');
-    if (!sortSelect) return;
-    sortSelect.value = currentSort;
-
-    sortSelect.addEventListener('change', async () => {
-        currentSort = sortSelect.value || DEFAULT_SORT;
-        if (currentKeyword.trim().length === 0) return;
-        await loadBoardItems(1, { pushHistory: true });
-    });
-};
-
 const init = async () => {
     try {
         const token = authCheck();
@@ -219,11 +156,8 @@ const init = async () => {
             Header('Community', 0, profileImageUrl),
         );
 
-        updateSortVisibility();
         await loadBoardItems(getPageFromUrl());
 
-        addSearchEvent();
-        addSortEvent();
         addPaginationEvent();
     } catch (error) {
         console.error('Initialization failed:', error);
