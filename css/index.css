@@ -204,3 +204,58 @@ b {
 .write a:hover {
     background-color: #7f6aee; /* 여기서 색상을 원하는 색으로 변경하세요 */
 }
+
+/* 홈: 방 일러스트 */
+.home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.room {
+    position: relative;
+    width: 1120px;
+    height: 630px;
+    flex: none;
+}
+
+.roomImage {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.roomItem {
+    position: absolute;
+}
+
+.roomLink {
+    position: absolute;
+    inset: 0;
+    display: block;
+    outline: none;
+}
+
+.roomOutline {
+    position: absolute;
+    left: -10%;
+    top: -10%;
+    width: 120%;
+    height: 120%;
+    max-width: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.roomLink:hover + .roomOutline,
+.roomLink:focus-visible + .roomOutline {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .roomOutline {
+        transition: none;
+    }
+}

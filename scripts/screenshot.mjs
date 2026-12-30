@@ -9,6 +9,7 @@ const OUT_DIR = process.argv[2] || 'screenshots';
 
 const PAGES = [
     ['index', '/html/index.html'],
+    ['posts', '/html/posts.html'],
     ['board', '/html/board.html?id=25'],
     ['board-write', '/html/board-write.html'],
     ['login', '/html/login.html'],
