@@ -1,4 +1,5 @@
-import { resolveImageUrl, padTo2Digits } from '../../utils/function.js';
+import { resolveImageUrl } from '../../utils/function.js';
+import { formatRelativeTime } from '../board/boardItem.js';
 import Dialog from '../dialog/dialog.js';
 import { deleteComment, updateComment } from '../../api/commentRequest.js';
 
@@ -28,7 +29,7 @@ const CommentItem = (data, writerId, postId, commentId) => {
         const p = commentInfoWrap.querySelector('p');
         if (!p) return;
         // 현재 댓글 내용 저장
-        const originalContent = p.innerHTML.replace(/<br>/g, '\n');
+        const originalContent = p.textContent;
 
         // textarea 생성 및 설정
         const textarea = document.createElement('textarea');
@@ -80,7 +81,7 @@ const CommentItem = (data, writerId, postId, commentId) => {
         cancelButton.textContent = '취소';
         cancelButton.onclick = () => {
             // textarea를 원래의 p 태그로 다시 변경
-            p.innerHTML = originalContent.replace(/\n/g, '<br>'); // 원래 내용으로 복원
+            p.textContent = originalContent; // 원래 내용으로 복원
             commentInfoWrap.replaceChild(p, editWrap); // 편집 영역을 p로 교체
         };
 
@@ -117,9 +118,7 @@ const CommentItem = (data, writerId, postId, commentId) => {
     infoDiv.appendChild(h3);
 
     const h4 = document.createElement('h4');
-    const date = new Date(data.createdAt);
-    const formattedDate = `${date.getFullYear()}-${padTo2Digits(date.getMonth() + 1)}-${padTo2Digits(date.getDate())} ${padTo2Digits(date.getHours())}:${padTo2Digits(date.getMinutes())}:${padTo2Digits(date.getSeconds())}`;
-    h4.textContent = formattedDate;
+    h4.textContent = formatRelativeTime(data.createdAt);
     infoDiv.appendChild(h4);
 
     if (
@@ -142,7 +141,7 @@ const CommentItem = (data, writerId, postId, commentId) => {
     }
 
     const p = document.createElement('p');
-    p.innerHTML = data.content.replace(/(?:\r\n|\r|\n)/g, '<br>');
+    p.textContent = data.content;
 
     commentInfoWrap.appendChild(infoDiv);
     commentInfoWrap.appendChild(p);

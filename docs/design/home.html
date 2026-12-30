@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>B. 방 · 홈</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+textarea{font:inherit}
+.spot{display:block}.spot:focus-visible{outline:none}.spot img{opacity:0;transition:opacity .12s}.spot:hover img,.spot:focus-visible img{opacity:1}
+@media (prefers-reduced-motion: reduce){.spot img{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F4F3F0; color: #111111; font-family: 'Noto Sans KR', sans-serif">
+<header style="position: sticky; top: 0; z-index: 4; background: #FFFFFF; border-bottom: 1px solid #E6E6E3">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between">
+<a href="BList.dc.html" aria-label="ommia 홈"><svg role="img" aria-label="ommia" width="96" height="21.7" viewBox="0 0 1437.4 325.4" style="display: block"><path fill="#111111" d="M526.5 292Q505.8 292 496.7 282.6Q487.5 273.3 487.5 258.8Q487.5 254.1 488.6 248.7Q489.7 243.3 490.9 239L515 156.7Q522.6 130.3 523.4 118.3Q523.9 110.2 520.3 107.6Q518.6 106.2 515.8 106.2Q507.7 106.2 497.4 116.4Q487.1 126.7 476.2 144.2Q465.4 161.8 455.9 184.2Q447.4 204.4 441.4 226.2L425.6 287.7H370.3L403.9 156.7Q410.3 129.9 411.8 117.7Q412.8 109.8 409.4 107Q407.7 105.6 404.8 105.6Q396.7 105.6 386 115.9Q375.4 126.2 364.2 143.9Q353.1 161.6 343.3 184.1Q335.4 202.3 329.7 221.7L313.1 287.7H257.5L305 100.3H277.3V92H362.4L341.7 174.1Q350.6 153.3 361.8 135.4Q375 114.1 391.1 101Q407.3 87.9 425.6 87.9Q443.1 87.9 452.1 96.8Q461.1 105.6 463.1 120.1Q465 134.5 460.5 151.8L456.3 168.3Q463.9 150.6 473.4 135.1Q486.2 113.9 502.2 100.9Q518.2 87.9 537.3 87.9Q556.5 87.9 565.5 96.8Q574.5 105.6 575.6 120.1Q576.7 134.5 571.6 151.8L539.4 262.8Q538.8 265.2 538.3 267.8Q537.7 270.5 537.7 272.6Q537.7 275.2 539.2 276.8Q540.7 278.4 543.7 278.4Q550.1 278.4 557.7 273.2Q565.4 267.9 574.2 255Q583.1 242 592.6 218.6L595.9 219.7V87.7H648.2V145.4Q650.6 138.4 654.3 131.6Q661.5 118.3 673.8 107.2Q686.1 96.2 703 89.7Q719.9 83.3 741.2 83.3Q759.7 83.3 775.4 88.1Q791.1 93 802.8 103Q814.4 113.1 820.9 128.6Q823.1 133.9 824.5 139.9Q826.4 135.5 828.9 131.2Q836.6 117.9 849 107Q861.5 96.2 878.2 89.7Q894.9 83.3 915.4 83.3Q933.9 83.3 949.6 88.1Q965.3 93 977 103Q988.7 113.1 995.3 128.6Q1002 144.1 1002 165.4V287.7H949.6V174.6Q949.6 149.3 937.2 137.4Q924.7 125.6 896.9 125.6Q876 125.6 859.1 133.6Q842.2 141.6 831.7 153.9Q829.2 156.9 827.2 159.9Q827.3 162.6 827.3 165.4V287.7H775V174.6Q775 149.3 762.7 137.4Q750.4 125.6 722.7 125.6Q701.8 125.6 684.9 133.6Q667.9 141.6 657.5 153.9Q651.3 161.2 648.2 168.7V287.7H595.9V232.6Q587.8 250.7 579.7 262.6Q569 278.2 556.1 285.1Q543.3 292 526.5 292ZM1211.4 292.2Q1181.6 292.2 1157.2 279.1Q1132.9 266 1118.6 242.5Q1104.3 218.9 1104.3 187.9Q1104.3 156.1 1118.8 132.8Q1133.3 109.5 1158 96.4Q1182.8 83.3 1214.2 83.3Q1248.8 83.3 1269.9 97.2Q1291 111.1 1300.7 134.8Q1303.2 141.1 1305.1 147.7V87.7H1357.4V287.7H1308.7L1307.7 279.9Q1306.7 272 1305.9 260Q1305.1 247.9 1305.1 236.2V222.6Q1304.9 223.3 1304.7 223.9Q1299.1 242.3 1287.4 257.7Q1275.7 273.2 1256.8 282.7Q1237.9 292.2 1211.4 292.2ZM127.6 292.6Q89.7 292.6 61 280.5Q32.2 268.4 16.1 245.3Q0 222.1 0 188.3Q0 154.5 16.1 131Q32.2 107.4 61 95.4Q89.7 83.3 127.6 83.3Q165.4 83.3 193.8 95.4Q222.1 107.4 238.2 131Q254.3 154.5 254.3 188.3Q254.3 222.1 238.2 245.3Q222.1 268.4 193.8 280.5Q165.4 292.6 127.6 292.6ZM127.6 252.3Q148.5 252.3 165.2 244.9Q181.9 237.4 191.5 223.1Q201.2 208.9 201.2 188.3Q201.2 167.8 191.5 153.1Q181.9 138.4 165.4 130.8Q148.9 123.1 127.6 123.1Q106.6 123.1 89.7 130.8Q72.8 138.4 63 152.9Q53.1 167.4 53.1 188.3Q53.1 208.9 62.8 223.1Q72.4 237.4 89.3 244.9Q106.2 252.3 127.6 252.3ZM1228.3 251.9Q1252 251.9 1269.3 243.9Q1286.6 235.8 1295.9 221.3Q1305.1 206.8 1305.1 187.9Q1305.1 167.4 1295.7 153.1Q1286.2 138.8 1269.1 131.4Q1252 123.9 1228.3 123.9Q1194.9 123.9 1176.4 141.4Q1157.8 159 1157.8 187.9Q1157.8 207.2 1166.7 221.5Q1175.5 235.8 1191.4 243.9Q1207.3 251.9 1228.3 251.9ZM1030.8 87.7H1083.1V287.7H1030.8ZM1087.5 0V45.9H1026.8V0Z"></path><path fill="#2A2AFF" d="M1376.6 241.9H1437.4V287.7L1408.2 325.4H1383.9L1402.2 287.7H1376.6Z"></path></svg></a>
+<div style="display: flex; align-items: center; gap: 12px">
+<a href="BList.dc.html" style="display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 20px; background: #111111; color: #FFFFFF; font-size: 13px; font-weight: 500">글쓰기</a>
+<a href="BList.dc.html" aria-label="내 정보" style="width: 36px; height: 36px; border-radius: 50%; background: #E4E2DD"></a>
+</div>
+</div>
+</header>
+<main style="max-width: 1184px; margin: 0 auto; padding: 40px 32px 96px; box-sizing: border-box">
+<h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">ommia</h1>
+<section aria-label="방" style="border-radius: 16px; overflow: hidden">
+<div style="position: relative; width: 1120px; height: 630px">
+<img src="/_blob/087dfa501aa0d5c9756ab03597b1ae9b" alt="옷과 소품이 놓인 방, 소파에 사람이 누워 있다" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<a class="spot" href="BPosts.dc.html" aria-label="트렌치코트" style="position: absolute; left: 16.67px; top: 134.17px; width: 156.67px; height: 274.17px; clip-path: path('M78.3 273.8L30.8 273.8L22.1 265.0L22.9 230.8L17.5 229.6L9.2 224.6L-0.4 215.0L-0.4 192.5L1.3 168.3L6.3 127.5L9.6 115.0L9.6 105.8L19.6 63.3L30.8 51.2L45.8 41.3L60.8 27.1L67.1 25.8L68.7 22.5L68.7 12.5L67.1 10.8L78.3 -0.4L80.0 -0.4L89.6 9.2L88.8 25.8L95.8 31.3L104.2 31.3L113.8 40.8L113.8 44.2L116.7 48.7L119.2 50.4L125.0 50.4L134.6 60.0L133.7 74.2L140.4 80.8L140.4 87.5L143.8 91.7L144.6 100.8L142.1 104.2L142.1 116.7L146.3 120.8L147.9 154.2L152.1 160.0L152.1 166.7L155.4 171.7L156.2 187.5L155.4 202.5L143.3 214.6L140.0 211.2L133.3 211.2L132.1 214.2L132.1 224.2L137.9 230.0L137.1 241.7L141.3 249.2L139.6 253.3L131.3 261.7L131.3 265.0L123.3 272.9L115.8 266.2L100.0 263.8L84.2 267.9L78.3 273.8Z')">
+<img src="/_blob/5d2e56af605c4a12ae360944545c6069" alt="" style="display: block; width: 100%; height: 100%">
+</a><a class="spot" href="BPosts.dc.html" aria-label="버킷햇" style="position: absolute; left: 72.5px; top: 395.0px; width: 85.83px; height: 59.17px; clip-path: path('M50.8 58.8L19.2 57.9L5.8 52.9L-0.4 44.2L-0.4 40.8L6.2 31.7L10.8 27.1L15.4 25.0L17.1 15.0L28.3 2.9L40.8 -0.4L60.0 1.2L73.7 13.3L77.1 25.8L85.4 34.2L85.4 45.8L82.5 48.8L70.0 56.3L50.8 58.8Z')">
+<img src="/_blob/59690ecba41e45100db21f357a17786f" alt="" style="display: block; width: 100%; height: 100%">
+</a><a class="spot" href="BPosts.dc.html" aria-label="선글라스" style="position: absolute; left: 147.5px; top: 419.17px; width: 54.17px; height: 35.0px; clip-path: path('M27.5 34.6L10.8 34.6L4.2 32.9L-0.4 28.3L-0.4 6.7L4.2 2.1L9.2 1.2L47.5 -0.4L53.8 5.8L52.9 15.8L37.5 30.4L27.5 34.6Z')">
+<img src="/_blob/97521d99e09a0d64655a6c765e20a26c" alt="" style="display: block; width: 100%; height: 100%">
+</a><a class="spot" href="BPosts.dc.html" aria-label="토트백" style="position: absolute; left: 239.17px; top: 358.33px; width: 115.83px; height: 125.83px; clip-path: path('M67.5 125.4L56.7 125.4L52.5 123.7L32.5 113.8L26.2 106.7L-0.4 34.2L-0.4 11.7L5.0 6.3L15.0 1.2L37.5 -0.4L75.0 22.1L82.1 29.2L107.9 68.3L115.4 82.5L115.4 88.3L111.2 101.7L105.0 108.7L67.5 125.4Z')">
+<img src="/_blob/bff41e139e7713fedc55e012c7db99ac" alt="" style="display: block; width: 100%; height: 100%">
+</a><a class="spot" href="BPosts.dc.html" aria-label="니트" style="position: absolute; left: 632.5px; top: 381.67px; width: 170.0px; height: 150.83px; clip-path: path('M116.7 57.9L114.2 55.4L110.0 55.4L103.3 49.6L95.0 48.7L83.3 37.9L80.0 37.9L72.1 30.0L74.6 27.5L74.6 19.2L68.7 12.5L75.8 5.4L88.3 3.8L91.7 0.4L105.8 -0.4L110.8 4.6L120.0 4.6L125.8 8.7L140.0 7.9L162.5 24.6L169.6 31.7L169.6 33.3L163.3 39.6L146.7 38.7L125.0 42.9L124.6 50.0L116.7 57.9Z M107.5 150.4L97.5 150.4L91.7 147.9L83.3 140.4L75.0 140.4L72.5 137.9L66.7 137.9L53.3 124.6L43.3 124.6L37.5 120.4L25.0 120.4L14.2 109.6L11.7 109.6L-0.4 95.8L-0.4 90.0L2.1 87.5L2.1 82.5L17.5 64.6L24.2 71.3L32.5 71.3L39.2 64.6L42.5 64.6L50.0 72.1L70.8 74.6L74.2 77.9L85.0 77.9L88.3 74.6L90.8 76.2L100.8 76.2L103.3 73.8L105.8 76.2L114.2 76.2L120.0 70.4L124.2 72.9L150.8 74.6L158.7 82.5L156.2 90.0L149.2 97.1L144.2 97.1L132.9 112.5L132.9 125.0L134.6 126.7L114.2 149.6L107.5 150.4Z')">
+<img src="/_blob/60ccea84274cbea7bb3f6047517c3553" alt="" style="display: block; width: 100%; height: 100%">
+</a><a class="spot" href="BPosts.dc.html" aria-label="머플러" style="position: absolute; left: 783.33px; top: 370.83px; width: 135.0px; height: 168.33px; clip-path: path('M26.7 167.9L20.8 167.9L18.3 165.4L11.7 165.4L5.4 159.2L5.4 155.0L-0.4 149.2L0.4 115.8L2.9 110.0L2.1 95.0L8.3 88.7L13.8 87.5L13.8 82.5L20.0 76.3L35.0 75.4L38.7 70.8L38.7 60.0L34.2 55.4L25.8 55.4L18.3 62.9L14.2 64.6L7.9 58.3L9.6 53.3L12.9 48.3L12.9 45.8L19.2 39.6L26.7 39.6L31.7 34.6L40.0 34.6L42.1 32.5L42.1 27.5L48.3 21.2L52.1 20.0L52.1 16.7L57.1 11.7L57.1 8.3L63.3 2.1L69.2 2.1L71.7 -0.4L100.0 0.4L110.0 8.8L115.0 10.4L122.9 18.3L127.1 29.2L120.8 35.4L113.3 35.4L110.0 32.1L105.8 32.1L104.2 30.4L95.8 30.4L90.0 36.2L85.8 36.2L81.3 40.8L81.3 51.7L77.9 55.0L77.9 68.3L76.2 70.0L75.4 78.3L70.4 83.3L71.3 95.8L65.0 102.1L60.8 102.1L59.6 104.2L59.6 120.8L54.6 128.3L55.4 152.5L52.9 158.3L46.7 164.6L41.7 165.4L40.0 163.8L30.8 163.8L26.7 167.9Z M125.0 128.8L108.3 128.8L103.3 124.6L98.3 124.6L92.1 118.3L92.9 113.3L96.3 110.0L96.3 93.3L92.9 89.2L92.9 78.3L96.3 75.0L96.3 65.0L102.5 58.7L115.0 58.7L117.1 53.3L123.3 47.1L129.6 53.3L128.7 76.7L134.6 83.3L134.6 90.8L131.2 94.2L131.2 104.2L134.6 109.2L134.6 115.8L131.2 119.2L131.2 122.5L125.0 128.8Z')">
+<img src="/_blob/4f21450af94409187150be9f932e47ed" alt="" style="display: block; width: 100%; height: 100%">
+</a><a class="spot" href="BPosts.dc.html" aria-label="스니커즈" style="position: absolute; left: 700.0px; top: 560.0px; width: 111.67px; height: 67.5px; clip-path: path('M86.7 67.1L26.7 67.1L5.0 55.4L-0.4 50.0L-0.4 43.3L9.6 8.3L17.5 0.4L56.7 -0.4L78.3 6.3L91.7 12.9L98.7 20.0L111.3 45.0L111.3 55.8L101.7 65.4L86.7 67.1Z')">
+<img src="/_blob/75268ad4b39fb8eaca3bce64be665c71" alt="" style="display: block; width: 100%; height: 100%">
+</a>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":840}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

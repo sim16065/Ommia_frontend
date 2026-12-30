@@ -1,7 +1,7 @@
 .commentItem {
     display: flex;
     flex-direction: row;
-    column-gap: 16px;
+    column-gap: 12px;
 }
 .commentItem .commentImg {
     width: 32px;
@@ -12,7 +12,7 @@
 .commentInfoWrap {
     display: flex;
     flex-direction: column;
-    row-gap: 16px;
+    row-gap: 6px;
     width: 100%;
 
     word-break: break-all;
@@ -21,13 +21,14 @@
 .commentInfoWrap p {
     word-break: break-all;
     font-weight: 400;
+    white-space: pre-line;
 }
 
 .commentInfoHeader {
     display: flex;
     flex-direction: row;
-    column-gap: 16px;
-    align-items: center;
+    column-gap: 8px;
+    align-items: baseline;
     width: 100%;
 }
 .commentInfoHeader span {
@@ -37,16 +38,15 @@
     column-gap: 8px;
 }
 .commentInfoHeader span button {
-    padding: 5px 12px;
-    border-radius: 8px;
-    border: 1px solid #aca0eb;
+    padding: 4px 6px;
+    border: none;
     background-color: transparent;
-    color: #000;
-    font-size: 15px;
+    color: var(--color-sub);
+    font-size: 12px;
 }
 
 .commentInfoHeader h3 {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     line-height: 17px;
     letter-spacing: -0.01em;
@@ -57,8 +57,8 @@
     font-weight: 400;
     line-height: 14px;
     letter-spacing: -0.01em;
-    text-align: right;
-    color: #000000;
+    text-align: left;
+    color: var(--color-sub);
 }
 
 .commentInfoHeader button {
@@ -67,11 +67,11 @@
     line-height: 14px;
     letter-spacing: -0.01em;
     text-align: right;
-    color: rgba(171, 174, 186, 1);
+    color: var(--color-sub);
     margin-left: auto;
 
     border: none;
-    background-color: #fff;
+    background-color: transparent;
     cursor: pointer;
 }
 
