@@ -102,6 +102,10 @@ const loadBoardItems = async (page = 1, { pushHistory = false } = {}) => {
         }
 
         setBoardItem(result.posts);
+        const totalCountElement = document.querySelector('.totalCount');
+        if (totalCountElement && result.totalCount !== undefined) {
+            totalCountElement.textContent = `게시글 ${result.totalCount}개`;
+        }
         renderPagination();
         if (pushHistory) syncPageToUrl(currentPage);
         window.scrollTo({ top: 0 });

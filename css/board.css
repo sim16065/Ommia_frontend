@@ -16,19 +16,31 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    row-gap: 16px;
+    background-color: #fff;
+    border-radius: 16px;
+    overflow: hidden;
 }
 
 .head {
     display: flex;
     align-items: center;
-    column-gap: 12px;
+    column-gap: 10px;
+    padding: 16px 20px;
+}
+
+.head .who {
+    display: flex;
+    flex-direction: column;
+}
+
+.head .profileImg {
+    display: flex;
 }
 
 .head .profileImg img {
     display: block;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     object-fit: cover;
 }
@@ -39,7 +51,7 @@
 }
 
 .head .createdAt {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 400;
     color: var(--color-sub);
 }
@@ -51,17 +63,20 @@
 }
 
 .head .mod button {
-    padding: 4px 12px;
-    border: 1px solid var(--color-line);
-    background: transparent;
+    min-height: 44px;
+    padding: 0 8px;
+    border: none;
+    background: none;
     font: inherit;
     font-size: 13px;
-    color: var(--color-text);
+    color: var(--color-sub);
     cursor: pointer;
 }
 
 .contentImg {
     width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
     background-color: var(--color-line);
 }
 
@@ -72,20 +87,26 @@
 .contentImg img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    height: 100%;
     object-fit: cover;
 }
 
 .commentWrap {
     display: flex;
     align-items: center;
-    column-gap: 20px;
+    column-gap: 8px;
+    padding: 8px 12px;
 }
 
 .commentWrap .countItem {
     display: inline-flex;
     align-items: center;
     column-gap: 6px;
+    padding: 0 8px;
+    color: var(--color-text);
+}
+
+.commentWrap .viewCount {
     color: var(--color-sub);
 }
 
@@ -95,9 +116,10 @@
 }
 
 .commentWrap .likeButton {
+    min-height: 44px;
+    padding: 0 16px 0 12px;
     border: none;
     background: transparent;
-    padding: 0;
     font: inherit;
     cursor: pointer;
 }
@@ -122,19 +144,20 @@
 .body {
     display: flex;
     flex-direction: column;
-    row-gap: 12px;
+    row-gap: 10px;
+    padding: 4px 20px 28px;
 }
 
 .body .title {
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 700;
-    line-height: 32px;
+    line-height: 1.45;
     word-break: break-word;
 }
 
 .body .content {
-    font-size: 16px;
-    line-height: 26px;
+    font-size: 15px;
+    line-height: 1.75;
     color: var(--color-text);
     white-space: pre-line;
     word-break: break-word;
@@ -144,70 +167,65 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    row-gap: 16px;
-    padding-bottom: 32px;
+    row-gap: 20px;
+    padding: 24px 20px;
+    margin-bottom: 32px;
+    background-color: #fff;
+    border-radius: 16px;
 }
 
-.commentInputWrap,
-.commentCard {
-    background-color: #fff;
-    border: 1px solid var(--color-line);
+.commentTitle {
+    font-size: 15px;
+    font-weight: 700;
 }
 
 .commentInputWrap {
     display: flex;
-    flex-direction: column;
+    align-items: stretch;
+    column-gap: 8px;
 }
 
 .commentInputWrap textarea {
-    height: 96px;
-    border: none;
+    flex: 1;
+    min-width: 0;
+    height: 68px;
     resize: none;
-    outline: none;
-    padding: 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-line);
     font: inherit;
     font-size: 14px;
-    line-height: 22px;
-    background: transparent;
+    line-height: 1.5;
+    color: var(--color-text);
+    background: #fff;
 }
 
-.commentInputWrap div {
-    display: flex;
-    justify-content: flex-end;
-    padding: 8px 12px;
-    border-top: 1px solid var(--color-line);
-}
-
-.commentInputWrap div button {
-    padding: 6px 20px;
-    border: 1px solid var(--color-text);
+.commentInputWrap .commentInputBtn {
+    width: 72px;
+    min-height: 44px;
+    border: none;
     background-color: var(--color-text);
     color: #fff;
     font: inherit;
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
 }
 
-.commentInputWrap div button:disabled {
-    background-color: transparent;
-    border-color: var(--color-line);
+.commentInputWrap .commentInputBtn:disabled {
+    background-color: var(--color-line);
     color: var(--color-sub);
     cursor: default;
-}
-
-.commentCard {
-    padding: 20px;
-}
-
-.commentCard:has(.commentList:empty) {
-    display: none;
 }
 
 .commentList {
     width: 100%;
     display: flex;
     flex-direction: column;
-    row-gap: 24px;
+}
+
+.commentList .commentItem {
+    padding: 16px 0;
+    border-top: 1px solid var(--color-line);
 }
 
 .commentSentinel {

@@ -2,79 +2,61 @@
 @import url('../component/board/boardItem.css');
 @import url('../component/header/header.css');
 
-.write {
+.listHead {
     display: flex;
-    align-items: flex-end;
+    align-items: baseline;
     justify-content: space-between;
     width: 100%;
-    padding: 48px 0 24px;
+    padding: 40px 0 20px;
 }
 
-.write h2 {
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 34px;
-    color: var(--color-sub);
-}
-
-.write h2 b {
+.listHead h1 {
+    font-size: 22px;
     font-weight: 700;
-    color: var(--color-text);
 }
 
-.write a {
-    padding: 8px 24px;
-    border: 1px solid var(--color-text);
-    font-size: 14px;
-    line-height: 22px;
-    color: var(--color-text);
-}
-
-.write a:hover {
-    background-color: var(--color-text);
-    color: #fff;
+.listHead .totalCount {
+    font-size: 13px;
+    color: var(--color-sub);
 }
 
 .boardList {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+    gap: 16px;
 }
 
 .pagination {
     display: flex;
     justify-content: center;
     align-items: center;
-    column-gap: 4px;
-    padding: 40px 0 48px;
+    column-gap: 6px;
+    padding: 40px 0 96px;
 }
 
 .pageButton {
-    min-width: 32px;
-    height: 32px;
-    padding: 0 8px;
+    width: 40px;
+    height: 40px;
     border: none;
-    background: transparent;
+    border-radius: 20px;
+    background: #fff;
     font: inherit;
     font-size: 14px;
-    color: var(--color-sub);
+    color: var(--color-text);
     cursor: pointer;
 }
 
-.pageButton:hover:not(:disabled) {
-    color: var(--color-text);
-}
-
 .pageButton.isActive {
-    color: var(--color-text);
-    font-weight: 700;
-    border-bottom: 2px solid var(--color-text);
+    background: var(--color-text);
+    color: #fff;
     cursor: default;
 }
 
 .pageButton:disabled:not(.isActive) {
-    opacity: 0.35;
+    background: none;
+    color: var(--color-sub);
+    opacity: 0.5;
     cursor: default;
 }
 

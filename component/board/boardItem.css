@@ -1,16 +1,20 @@
 .boardItem {
     display: flex;
-    flex-direction: column;
+    column-gap: 20px;
     min-width: 0;
+    padding: 16px;
     background-color: #fff;
-    border: 1px solid var(--color-line);
+    border-radius: 12px;
     color: var(--color-text);
 }
 
 .boardItem .thumb {
-    aspect-ratio: 4 / 3;
+    flex: none;
+    width: 112px;
+    height: 140px;
+    border-radius: 8px;
     overflow: hidden;
-    background-color: var(--color-bg);
+    background-color: var(--color-line);
 }
 
 .boardItem .thumb img {
@@ -21,44 +25,46 @@
 }
 
 .boardItem .itemBody {
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    row-gap: 12px;
-    padding: 20px;
+    row-gap: 8px;
+    padding: 4px 0;
 }
 
 .boardItem .meta {
     display: flex;
     align-items: center;
     column-gap: 8px;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--color-sub);
 }
 
 .boardItem .avatar {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     object-fit: cover;
 }
 
 .boardItem .writer {
-    font-weight: 700;
+    font-weight: 500;
     color: var(--color-text);
 }
 
 .boardItem .title {
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 700;
-    line-height: 26px;
+    line-height: 1.45;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .boardItem .summary {
-    font-size: 14px;
-    line-height: 22px;
+    font-size: 13px;
+    line-height: 1.6;
     color: var(--color-sub);
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -68,13 +74,31 @@
 }
 
 .boardItem .info {
+    margin-top: auto;
     display: flex;
-    column-gap: 16px;
-    font-size: 13px;
+    column-gap: 14px;
+    font-size: 12px;
     color: var(--color-sub);
 }
 
-.boardItem .info b {
-    font-weight: 700;
-    color: var(--color-text);
+.boardItem .stat {
+    display: inline-flex;
+    align-items: center;
+    column-gap: 4px;
+}
+
+.boardItem .icon {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+}
+
+.boardItem .stat.is-active {
+    color: var(--color-accent);
+}
+
+.boardItem .stat.is-active .likeIcon {
+    fill: currentColor;
 }

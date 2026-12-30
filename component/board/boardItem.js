@@ -26,6 +26,35 @@ const createElement = (tag, className, text) => {
     return element;
 };
 
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const ICON_PATHS = {
+    like: ['M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z'],
+    comment: ['M4 5h16v11H9l-5 4z'],
+    view: ['M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z'],
+};
+
+const createIcon = type => {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', '14');
+    svg.setAttribute('height', '14');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', `icon ${type}Icon`);
+    ICON_PATHS[type].forEach(d => {
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', d);
+        svg.appendChild(path);
+    });
+    if (type === 'view') {
+        const circle = document.createElementNS(SVG_NS, 'circle');
+        circle.setAttribute('cx', '12');
+        circle.setAttribute('cy', '12');
+        circle.setAttribute('r', '2.8');
+        svg.appendChild(circle);
+    }
+    return svg;
+};
+
 const BoardItem = post => {
     const stats = post && post.stats;
     if (!post || !post.createdAt || !post.title || !post.nickname || !stats) {
@@ -64,13 +93,16 @@ const BoardItem = post => {
     }
 
     const info = createElement('div', 'info');
+    const liked = Boolean(post.isLiked);
     [
-        ['좋아요', stats.likeCount ?? 0],
-        ['댓글', stats.commentCount ?? 0],
-        ['조회', stats.viewCount ?? 0],
-    ].forEach(([label, count]) => {
-        const item = createElement('span', 'stat', `${label} `);
-        item.appendChild(createElement('b', null, String(count)));
+        ['like', stats.likeCount ?? 0, liked],
+        ['comment', stats.commentCount ?? 0, false],
+        ['view', stats.viewCount ?? 0, false],
+    ].forEach(([type, count, active]) => {
+        const item = createElement('span', `stat ${type}`);
+        if (active) item.classList.add('is-active');
+        item.appendChild(createIcon(type));
+        item.appendChild(document.createTextNode(String(count)));
         info.appendChild(item);
     });
     body.appendChild(info);

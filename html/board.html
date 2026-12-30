@@ -18,8 +18,10 @@
             <picture class="profileImg">
                 <img class="img" src="/public/profile_default.svg" alt="" />
             </picture>
-            <h2 class="nickname"></h2>
-            <h3 class="createdAt"></h3>
+            <div class="who">
+                <h2 class="nickname"></h2>
+                <h3 class="createdAt"></h3>
+            </div>
             <div class="mod hidden">
                 <button id="modifyBtn">수정</button>
                 <button id="deleteBtn">삭제</button>
@@ -46,16 +48,13 @@
         </section>
     </article>
     <section class="comment">
+        <h2 class="commentTitle">댓글 <span class="commentTotal">0</span></h2>
         <div class="commentInputWrap">
-            <textarea placeholder="댓글을 남겨주세요!"></textarea>
-            <div>
-                <button class="commentInputBtn">댓글 등록</button>
-            </div>
+            <textarea placeholder="댓글을 남겨주세요" aria-label="댓글 입력"></textarea>
+            <button class="commentInputBtn" type="button">등록</button>
         </div>
-        <div class="commentCard">
-            <div class="commentList"></div>
-            <div class="commentSentinel" aria-hidden="true"></div>
-        </div>
+        <div class="commentList"></div>
+        <div class="commentSentinel" aria-hidden="true"></div>
     </section>
 </section>
 <div class="background"></div>

@@ -139,6 +139,9 @@ const setBoardDetail = data => {
 
     const commentCountElement = document.querySelector('.commentCount h3');
     commentCountElement.textContent = (data.stats.commentCount ?? 0).toLocaleString();
+    document.querySelector('.commentTotal').textContent = (
+        data.stats.commentCount ?? 0
+    ).toLocaleString();
 };
 
 const setBoardModify = async (data, myInfo) => {
