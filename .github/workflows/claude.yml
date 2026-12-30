@@ -38,23 +38,33 @@ jobs:
           ref: develop
           fetch-depth: 1
 
-      # 이슈의 type 라벨로 브랜치 접두사 결정
-      - id: type
+      # 이슈의 type 라벨로 브랜치 접두사, 본문의 `### 브랜치` 줄로 브랜치 이름 결정
+      - id: branch
         env:
           LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+          BODY: ${{ github.event.issue.body }}
         run: |
           TYPE=feat
           for t in design fix refactor feat; do
             case ",$LABELS," in *",type: $t,"*) TYPE=$t; break;; esac
           done
-          echo "type=$TYPE" >> "$GITHUB_OUTPUT"
+          NAME=$(printf '%s\n' "$BODY" | tr -d '\r' | awk '/^### 브랜치/{f=1;next} f&&NF{print;exit}' | tr -d '`[:space:]')
+          if printf '%s' "$NAME" | grep -Eq '^(feat|fix|design|refactor)/[a-z0-9][a-z0-9-]{1,48}$' \
+             && ! git ls-remote --exit-code --heads origin "$NAME" >/dev/null 2>&1; then
+            echo "prefix=$NAME" >> "$GITHUB_OUTPUT"
+            echo "template={{prefix}}" >> "$GITHUB_OUTPUT"
+          else
+            echo "prefix=$TYPE/" >> "$GITHUB_OUTPUT"
+            echo "template=" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           label_trigger: approved
           base_branch: develop
-          branch_prefix: ${{ steps.type.outputs.type }}/
+          branch_prefix: ${{ steps.branch.outputs.prefix }}
+          branch_name_template: ${{ steps.branch.outputs.template }}
           claude_args: --max-turns 30
 
   revise:
